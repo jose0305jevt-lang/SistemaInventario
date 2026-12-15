@@ -27,17 +27,36 @@ const movimientoModel = new Movimiento(pool);
  */
 export async function mostrarPortada(req, res, next) {
   try {
-    /* Consultas concurrentes de conteo para reducir la latencia de la portada */
-    const [totalProductos, totalCategorias, totalMovimientos, stockBajo] = await Promise.all([
+    /* Consultas concurrentes de indicadores y actividad reciente para la portada */
+    const [
+      totalProductos,
+      totalCategorias,
+      totalMovimientos,
+      stockBajo,
+      valorInventario,
+      ultimosMovimientos,
+      alertasStock,
+    ] = await Promise.all([
       productoModel.contar(),
       categoriaModel.contar(),
       movimientoModel.contar(),
       productoModel.contarStockBajo(),
+      productoModel.valorTotalInventario(),
+      movimientoModel.listarRecientes(5),
+      productoModel.listarStockBajo(4),
     ]);
 
     res.render('home', {
       title: 'Inicio',
-      stats: { totalProductos, totalCategorias, totalMovimientos, stockBajo },
+      stats: {
+        totalProductos,
+        totalCategorias,
+        totalMovimientos,
+        stockBajo,
+        valorInventario,
+      },
+      ultimosMovimientos,
+      alertasStock,
     });
   } catch (error) {
     next(error);

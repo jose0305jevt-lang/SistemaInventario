@@ -1,87 +1,155 @@
 <%#
   @file  src/views/home.ejs
-  @brief Página principal pública (/) con métricas en vivo y acceso al login.
-  @description Presenta el propósito del sistema, indicadores consultados en vivo
-               desde MariaDB y acceso rápido al inicio de sesión o al dashboard.
+  @brief Página principal pública (/) con hero moderno, métricas en vivo, módulos y actividad.
+  @description Portada mejorada con barra de navegación fija, panel glassmórfico de
+               indicadores consultados en vivo desde MariaDB, flujo operativo y vista
+               previa de últimos movimientos y alertas de stock bajo.
 %>
 <%- include('./partials/head') %>
 <body class="bg-light">
-  <%# ── Barra de navegación pública ───────────────────────────────────────── %>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <%# ── Barra de navegación pública fija con anclas y acceso rápido ───────── %>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-landing sticky-top">
     <div class="container">
       <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
-        <i class="bi bi-box-seam-fill text-primary"></i>
-        <span>Sistema de Inventario</span>
+        <span class="bg-primary text-white rounded-2 d-inline-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+          <i class="bi bi-box-seam-fill"></i>
+        </span>
+        <span>Inventario<span class="text-primary">MVC</span></span>
       </a>
-      <div class="ms-auto">
-        <% if (currentUser) { %>
-          <a href="/dashboard" class="btn btn-primary btn-sm">
-            <i class="bi bi-speedometer2 me-1"></i>Ir al Dashboard
-          </a>
-        <% } else { %>
-          <a href="/login" class="btn btn-primary btn-sm">
-            <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar Sesión
-          </a>
-        <% } %>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav" aria-label="Menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="landingNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2 small">
+          <li class="nav-item"><a class="nav-link" href="#resumen">Resumen</a></li>
+          <li class="nav-item"><a class="nav-link" href="#modulos">Módulos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#flujo">Cómo funciona</a></li>
+          <li class="nav-item"><a class="nav-link" href="#actividad">Actividad en vivo</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <% if (currentUser) { %>
+            <a href="/dashboard" class="btn btn-primary btn-sm px-3 fw-semibold">
+              <i class="bi bi-speedometer2 me-1"></i>Ir al Dashboard
+            </a>
+          <% } else { %>
+            <a href="/login" class="btn btn-primary btn-sm px-3 fw-semibold">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar Sesión
+            </a>
+          <% } %>
+        </div>
       </div>
     </div>
   </nav>
 
-  <%# ── Sección hero con descripción y CTA principal ──────────────────────── %>
-  <section class="hero-section">
+  <%# ── Sección Hero con propuesta de valor y panel de métricas en vivo ───── %>
+  <section id="resumen" class="hero-section">
     <div class="container">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-7">
-          <span class="badge bg-primary-subtle text-primary-emphasis mb-3 px-3 py-2">
-            Arquitectura MVC · Node.js + MariaDB
-          </span>
-          <h1 class="display-5 fw-bold mb-3">Control simple y confiable de tu inventario</h1>
-          <p class="lead opacity-75 mb-4">
-            Administra categorías, productos, alertas de stock mínimo y movimientos de entrada y salida
-            con actualización atómica en tiempo real.
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="hero-badge mb-3">
+            <i class="bi bi-circle-fill text-success" style="font-size: 0.55rem;"></i>
+            <span>En línea · Node.js MVC + MariaDB</span>
+          </div>
+
+          <h1 class="display-5 fw-bold lh-sm mb-3">
+            Gestiona tu inventario con <span class="text-info">precisión</span> y cero complicaciones
+          </h1>
+
+          <p class="lead text-white-50 mb-4">
+            Controla categorías, productos, existencias mínimas y movimientos de entrada y salida
+            en un panel administrativo claro, rápido y respaldado por transacciones SQL seguras.
           </p>
-          <div class="d-flex flex-wrap gap-2">
+
+          <div class="d-flex flex-wrap gap-3 mb-4">
             <% if (currentUser) { %>
-              <a href="/dashboard" class="btn btn-light btn-lg fw-semibold">
-                <i class="bi bi-speedometer2 me-2"></i>Entrar al Panel
+              <a href="/dashboard" class="btn btn-light btn-lg fw-semibold px-4 shadow-sm">
+                <i class="bi bi-speedometer2 me-2 text-primary"></i>Entrar al Panel
               </a>
             <% } else { %>
-              <a href="/login" class="btn btn-light btn-lg fw-semibold">
-                <i class="bi bi-box-arrow-in-right me-2"></i>Acceder al Sistema
+              <a href="/login" class="btn btn-light btn-lg fw-semibold px-4 shadow-sm">
+                <i class="bi bi-box-arrow-in-right me-2 text-primary"></i>Acceder al Sistema
               </a>
             <% } %>
+            <a href="#actividad" class="btn btn-outline-light btn-lg px-4">
+              <i class="bi bi-activity me-2"></i>Ver estado en vivo
+            </a>
+          </div>
+
+          <div class="d-flex flex-wrap gap-4 small text-white-50">
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Stock transaccional</span>
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Alertas automáticas</span>
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Trazabilidad total</span>
           </div>
         </div>
 
-        <%# ── Tarjetas de métricas en vivo consultadas desde los modelos ────── %>
-        <div class="col-lg-5">
-          <div class="row g-3">
-            <div class="col-6">
-              <div class="card border-0 shadow-sm text-center p-3 h-100">
-                <i class="bi bi-box2 text-primary fs-2 mb-1"></i>
-                <div class="fs-2 fw-bold text-dark"><%= stats.totalProductos %></div>
-                <div class="small text-muted">Productos</div>
+        <%# ── Panel glassmórfico con indicadores consultados desde MariaDB ──── %>
+        <div class="col-lg-6">
+          <div class="hero-glass-panel">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <div class="small text-white-50 text-uppercase fw-semibold">Resumen en tiempo real</div>
+                <div class="fs-5 fw-bold text-white">Estado actual del almacén</div>
+              </div>
+              <span class="badge bg-success-subtle text-success-emphasis px-3 py-2 rounded-pill">
+                <i class="bi bi-database-check me-1"></i>MariaDB
+              </span>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <div class="hero-metric-card">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-muted small fw-semibold">Productos</span>
+                    <i class="bi bi-box2 text-primary fs-4"></i>
+                  </div>
+                  <div class="fs-2 fw-bold lh-1"><%= stats.totalProductos %></div>
+                  <div class="small text-muted mt-1">Artículos catalogados</div>
+                </div>
+              </div>
+
+              <div class="col-6">
+                <div class="hero-metric-card">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-muted small fw-semibold">Categorías</span>
+                    <i class="bi bi-tags text-success fs-4"></i>
+                  </div>
+                  <div class="fs-2 fw-bold lh-1"><%= stats.totalCategorias %></div>
+                  <div class="small text-muted mt-1">Clasificaciones activas</div>
+                </div>
+              </div>
+
+              <div class="col-6">
+                <div class="hero-metric-card">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-muted small fw-semibold">Movimientos</span>
+                    <i class="bi bi-arrow-left-right text-info fs-4"></i>
+                  </div>
+                  <div class="fs-2 fw-bold lh-1"><%= stats.totalMovimientos %></div>
+                  <div class="small text-muted mt-1">Entradas y salidas</div>
+                </div>
+              </div>
+
+              <div class="col-6">
+                <div class="hero-metric-card">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-muted small fw-semibold">Stock Bajo</span>
+                    <i class="bi bi-exclamation-triangle text-warning fs-4"></i>
+                  </div>
+                  <div class="fs-2 fw-bold lh-1 text-danger"><%= stats.stockBajo %></div>
+                  <div class="small text-muted mt-1">Requieren reposición</div>
+                </div>
               </div>
             </div>
-            <div class="col-6">
-              <div class="card border-0 shadow-sm text-center p-3 h-100">
-                <i class="bi bi-tags text-success fs-2 mb-1"></i>
-                <div class="fs-2 fw-bold text-dark"><%= stats.totalCategorias %></div>
-                <div class="small text-muted">Categorías</div>
+
+            <div class="rounded-3 p-3 d-flex justify-content-between align-items-center" style="background: rgba(15, 23, 42, 0.55);">
+              <div class="small text-white-50">
+                <i class="bi bi-cash-stack me-1 text-info"></i>Valor estimado del inventario activo
               </div>
-            </div>
-            <div class="col-6">
-              <div class="card border-0 shadow-sm text-center p-3 h-100">
-                <i class="bi bi-arrow-left-right text-info fs-2 mb-1"></i>
-                <div class="fs-2 fw-bold text-dark"><%= stats.totalMovimientos %></div>
-                <div class="small text-muted">Movimientos</div>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="card border-0 shadow-sm text-center p-3 h-100">
-                <i class="bi bi-exclamation-triangle text-warning fs-2 mb-1"></i>
-                <div class="fs-2 fw-bold text-dark"><%= stats.stockBajo %></div>
-                <div class="small text-muted">Stock bajo</div>
+              <div class="fs-5 fw-bold text-white">
+                $<%= Number(stats.valorInventario || 0).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
               </div>
             </div>
           </div>
@@ -90,37 +158,86 @@
     </div>
   </section>
 
-  <%# ── Tarjetas descriptivas de los módulos del sistema ──────────────────── %>
-  <section class="py-5">
-    <div class="container">
+  <%# ── Sección de módulos principales del sistema ────────────────────────── %>
+  <section id="modulos" class="py-5 bg-white border-bottom">
+    <div class="container py-2">
+      <div class="text-center mx-auto mb-5" style="max-width: 650px;">
+        <span class="badge bg-primary-subtle text-primary-emphasis mb-2 px-3 py-2 rounded-pill">Módulos integrados</span>
+        <h2 class="fw-bold mb-2">Todo lo esencial para tu operación diaria</h2>
+        <p class="text-muted mb-0">
+          Diseñado bajo arquitectura MVC con interfaz estilo AdminLTE para que gestionar tu almacén sea rápido e intuitivo.
+        </p>
+      </div>
+
       <div class="row g-4">
-        <div class="col-md-4">
-          <div class="card border-0 shadow-sm h-100 card-outline-primary">
-            <div class="card-body">
-              <h5 class="card-title fw-bold"><i class="bi bi-box2 me-2 text-primary"></i>Catálogo de Productos</h5>
-              <p class="card-text text-muted small">
-                Registra SKU, precio unitario, categoría y stock mínimo con alertas automáticas cuando el inventario requiere reposición.
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card shadow-sm h-100 p-3">
+            <div class="card-body d-flex flex-column">
+              <div class="icon-box bg-primary-subtle text-primary mb-3">
+                <i class="bi bi-box2"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Productos</h5>
+              <p class="text-muted small mb-3">
+                Control de SKU único, precio unitario, categoría asignada, existencias actuales y stock mínimo.
               </p>
+              <ul class="list-unstyled small text-muted mt-auto mb-0">
+                <li class="mb-1"><i class="bi bi-check2 text-primary me-1"></i>Insignias de stock bajo</li>
+                <li><i class="bi bi-check2 text-primary me-1"></i>Edición rápida en modal</li>
+              </ul>
             </div>
           </div>
         </div>
-        <div class="col-md-4">
-          <div class="card border-0 shadow-sm h-100 card-outline-success">
-            <div class="card-body">
-              <h5 class="card-title fw-bold"><i class="bi bi-arrow-left-right me-2 text-success"></i>Entradas y Salidas</h5>
-              <p class="card-text text-muted small">
-                Cada movimiento actualiza el stock de forma transaccional, validando disponibilidad para impedir existencias negativas.
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card shadow-sm h-100 p-3">
+            <div class="card-body d-flex flex-column">
+              <div class="icon-box bg-success-subtle text-success mb-3">
+                <i class="bi bi-arrow-left-right"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Movimientos</h5>
+              <p class="text-muted small mb-3">
+                Registra entradas por compra y salidas por despacho con actualización atómica de existencias.
               </p>
+              <ul class="list-unstyled small text-muted mt-auto mb-0">
+                <li class="mb-1"><i class="bi bi-check2 text-success me-1"></i>Bloqueo contra stock negativo</li>
+                <li><i class="bi bi-check2 text-success me-1"></i>Reversión segura en 1 clic</li>
+              </ul>
             </div>
           </div>
         </div>
-        <div class="col-md-4">
-          <div class="card border-0 shadow-sm h-100 card-outline-warning">
-            <div class="card-body">
-              <h5 class="card-title fw-bold"><i class="bi bi-tags me-2 text-warning"></i>Categorías y Usuarios</h5>
-              <p class="card-text text-muted small">
-                Organiza los artículos por clasificación y lleva trazabilidad del usuario responsable en cada movimiento registrado.
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card shadow-sm h-100 p-3">
+            <div class="card-body d-flex flex-column">
+              <div class="icon-box bg-warning-subtle text-warning mb-3">
+                <i class="bi bi-tags"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Categorías</h5>
+              <p class="text-muted small mb-3">
+                Agrupa tus artículos por línea o departamento con conteo automático de productos vinculados.
               </p>
+              <ul class="list-unstyled small text-muted mt-auto mb-0">
+                <li class="mb-1"><i class="bi bi-check2 text-warning me-1"></i>Integridad referencial 3FN</li>
+                <li><i class="bi bi-check2 text-warning me-1"></i>Activación e inactivación</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card shadow-sm h-100 p-3">
+            <div class="card-body d-flex flex-column">
+              <div class="icon-box bg-info-subtle text-info mb-3">
+                <i class="bi bi-people"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Usuarios</h5>
+              <p class="text-muted small mb-3">
+                Administra las cuentas de acceso al panel y registra quién ejecutó cada movimiento de almacén.
+              </p>
+              <ul class="list-unstyled small text-muted mt-auto mb-0">
+                <li class="mb-1"><i class="bi bi-check2 text-info me-1"></i>Contraseñas con scrypt</li>
+                <li><i class="bi bi-check2 text-info me-1"></i>Sesiones HTTP protegidas</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -128,8 +245,184 @@
     </div>
   </section>
 
-  <footer class="py-3 bg-white border-top text-center text-muted small">
-    Sistema de Inventario MVC · Node.js + Express + EJS + MariaDB
+  <%# ── Sección de flujo operativo en 3 pasos ─────────────────────────────── %>
+  <section id="flujo" class="py-5">
+    <div class="container py-2">
+      <div class="text-center mx-auto mb-5" style="max-width: 620px;">
+        <span class="badge bg-dark-subtle text-dark mb-2 px-3 py-2 rounded-pill">Flujo simple</span>
+        <h2 class="fw-bold mb-2">¿Cómo funciona el control de inventario?</h2>
+        <p class="text-muted mb-0">Tres pasos claros desde el alta del producto hasta el seguimiento diario.</p>
+      </div>
+
+      <div class="row g-4 text-center">
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 shadow-sm h-100 border">
+            <div class="step-number mb-3">1</div>
+            <h5 class="fw-bold">Organiza tu catálogo</h5>
+            <p class="text-muted small mb-0">
+              Crea tus categorías y registra los productos con su SKU, precio unitario y umbral de stock mínimo.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 shadow-sm h-100 border">
+            <div class="step-number mb-3">2</div>
+            <h5 class="fw-bold">Registra entradas y salidas</h5>
+            <p class="text-muted small mb-0">
+              Cada movimiento suma o descuenta existencias dentro de una transacción MariaDB garantizando consistencia.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 shadow-sm h-100 border">
+            <div class="step-number mb-3">3</div>
+            <h5 class="fw-bold">Supervisa desde el Dashboard</h5>
+            <p class="text-muted small mb-0">
+              Visualiza KPIs, valor total del inventario y alertas tempranas para reponer artículos antes de agotarse.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Vista previa en vivo: últimos movimientos y alertas de stock bajo ─── %>
+  <section id="actividad" class="py-5 bg-white border-top">
+    <div class="container py-2">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+        <div>
+          <span class="badge bg-success-subtle text-success-emphasis mb-2 px-3 py-2 rounded-pill">Datos en vivo</span>
+          <h2 class="fw-bold mb-0">Pulso reciente del inventario</h2>
+        </div>
+        <a href="<%= currentUser ? '/dashboard' : '/login' %>" class="btn btn-outline-primary btn-sm fw-semibold">
+          Abrir panel completo <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm card-outline-primary h-100">
+            <div class="card-header bg-white py-3">
+              <h6 class="mb-0 fw-bold"><i class="bi bi-clock-history text-primary me-2"></i>Últimos movimientos registrados</h6>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Tipo</th>
+                      <th>Producto</th>
+                      <th class="text-center">Cant.</th>
+                      <th>Fecha</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% if (!ultimosMovimientos || ultimosMovimientos.length === 0) { %>
+                      <tr>
+                        <td colspan="4" class="text-center text-muted py-4">Sin movimientos recientes.</td>
+                      </tr>
+                    <% } else { %>
+                      <% ultimosMovimientos.forEach((m) => { %>
+                        <tr>
+                          <td>
+                            <% if (m.tipo === 'entrada') { %>
+                              <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle">
+                                <i class="bi bi-arrow-down-left me-1"></i>Entrada
+                              </span>
+                            <% } else { %>
+                              <span class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle">
+                                <i class="bi bi-arrow-up-right me-1"></i>Salida
+                              </span>
+                            <% } %>
+                          </td>
+                          <td>
+                            <div class="fw-semibold"><%= m.producto_nombre %></div>
+                            <small class="text-muted"><%= m.producto_sku %> · <%= m.motivo %></small>
+                          </td>
+                          <td class="text-center fw-bold"><%= m.cantidad %></td>
+                          <td class="text-muted text-nowrap"><%= new Date(m.fecha_movimiento).toLocaleDateString('es-ES') %></td>
+                        </tr>
+                      <% }) %>
+                    <% } %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm card-outline-warning h-100">
+            <div class="card-header bg-white py-3">
+              <h6 class="mb-0 fw-bold"><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>Alertas de stock bajo</h6>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Producto</th>
+                      <th class="text-center">Actual / Mín.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% if (!alertasStock || alertasStock.length === 0) { %>
+                      <tr>
+                        <td colspan="2" class="text-center text-muted py-4">Todo el inventario tiene stock saludable.</td>
+                      </tr>
+                    <% } else { %>
+                      <% alertasStock.forEach((p) => { %>
+                        <tr>
+                          <td>
+                            <div class="fw-semibold"><%= p.nombre %></div>
+                            <small class="text-muted"><%= p.sku %> · <%= p.categoria_nombre %></small>
+                          </td>
+                          <td class="text-center text-nowrap">
+                            <span class="badge bg-danger"><%= p.stock_actual %></span>
+                            <span class="text-muted">/ <%= p.stock_minimo %></span>
+                          </td>
+                        </tr>
+                      <% }) %>
+                    <% } %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <%# ── Banner de llamado a la acción (CTA) ─────────────────────────────── %>
+      <div class="cta-banner p-4 p-md-5 mt-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4 shadow">
+        <div>
+          <h3 class="fw-bold mb-1">¿Listo para administrar el inventario?</h3>
+          <p class="text-white-50 mb-0">
+            Inicia sesión para crear productos, registrar entradas o salidas y mantener tus existencias al día.
+          </p>
+        </div>
+        <div class="flex-shrink-0">
+          <a href="<%= currentUser ? '/dashboard' : '/login' %>" class="btn btn-primary btn-lg px-4 fw-semibold">
+            <i class="bi bi-box-arrow-in-right me-2"></i><%= currentUser ? 'Ir al Dashboard' : 'Iniciar Sesión' %>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Pie de página público ─────────────────────────────────────────────── %>
+  <footer class="py-4 bg-dark text-white-50 small">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div>
+        <strong class="text-white">Sistema de Inventario MVC</strong> &copy; 2026 · Arquitectura 3FN
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <span class="badge bg-secondary">Node.js</span>
+        <span class="badge bg-secondary">Express</span>
+        <span class="badge bg-secondary">EJS</span>
+        <span class="badge bg-secondary">MariaDB</span>
+        <span class="badge bg-secondary">Bootstrap 5</span>
+      </div>
+    </div>
   </footer>
 
   <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
