@@ -1,0 +1,115 @@
+<%#
+  @file  src/views/partials/layout_top.ejs
+  @brief Apertura del layout administrativo estilo AdminLTE (sidebar + navbar + flash).
+  @description Renderiza el menú lateral oscuro (navmenu) con enlaces a todas las vistas
+               del sistema, la barra superior y las alertas flash descartables.
+%>
+<%- include('./head') %>
+<body>
+<div class="app-wrapper">
+  <%# ── Menú lateral oscuro (navmenu) con enlaces a todos los módulos ─────── %>
+  <aside class="main-sidebar" aria-label="Menú principal">
+    <a href="/dashboard" class="brand-link">
+      <i class="bi bi-box-seam-fill text-primary fs-4"></i>
+      <span>Inventario MVC</span>
+    </a>
+
+    <%# ── Panel de usuario autenticado ─────────────────────────────────────── %>
+    <div class="user-panel">
+      <span class="user-avatar">
+        <%= currentUser && currentUser.nombre ? currentUser.nombre.charAt(0).toUpperCase() : 'U' %>
+      </span>
+      <div class="overflow-hidden">
+        <div class="text-white fw-semibold text-truncate small">
+          <%= currentUser ? currentUser.nombre : 'Usuario' %>
+        </div>
+        <div class="small text-success">
+          <i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i> En línea
+        </div>
+      </div>
+    </div>
+
+    <%# ── Navegación lateral agrupada por secciones ────────────────────────── %>
+    <nav class="nav-sidebar">
+      <ul class="nav flex-column">
+        <li class="nav-header">Principal</li>
+        <li class="nav-item">
+          <a href="/dashboard" class="nav-link <%= currentPath === '/dashboard' ? 'active' : '' %>">
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+
+        <li class="nav-header">Gestión de Inventario</li>
+        <li class="nav-item">
+          <a href="/productos" class="nav-link <%= currentPath.startsWith('/productos') ? 'active' : '' %>">
+            <i class="bi bi-box2"></i>
+            <span>Productos</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="/categorias" class="nav-link <%= currentPath.startsWith('/categorias') ? 'active' : '' %>">
+            <i class="bi bi-tags"></i>
+            <span>Categorías</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="/movimientos" class="nav-link <%= currentPath.startsWith('/movimientos') ? 'active' : '' %>">
+            <i class="bi bi-arrow-left-right"></i>
+            <span>Movimientos</span>
+          </a>
+        </li>
+
+        <li class="nav-header">Administración</li>
+        <li class="nav-item">
+          <a href="/usuarios" class="nav-link <%= currentPath.startsWith('/usuarios') ? 'active' : '' %>">
+            <i class="bi bi-people"></i>
+            <span>Usuarios</span>
+          </a>
+        </li>
+        <li class="nav-item mt-2">
+          <a href="/" class="nav-link">
+            <i class="bi bi-globe2"></i>
+            <span>Portada pública</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="content-wrapper">
+    <%# ── Barra superior (navbar) con pushmenu y cierre de sesión ──────────── %>
+    <header class="main-header d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-3">
+        <button id="pushmenuToggle" type="button" class="btn btn-outline-secondary btn-sm" aria-label="Alternar menú">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <nav aria-label="breadcrumb" class="d-none d-sm-block">
+          <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="/dashboard" class="text-decoration-none">Inicio</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><%= title %></li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-muted small d-none d-md-inline">
+          <i class="bi bi-person-circle me-1"></i><%= currentUser ? currentUser.email : '' %>
+        </span>
+        <form action="/logout" method="POST" class="m-0">
+          <button type="submit" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-box-arrow-right me-1"></i>Salir
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <main class="content-main">
+      <%# ── Alertas flash descartables (success, warning, danger) ───────────── %>
+      <% if (flash && flash.message) { %>
+        <div class="alert alert-<%= flash.type || 'info' %> alert-dismissible fade show shadow-sm" role="alert">
+          <i class="bi <%= flash.type === 'danger' ? 'bi-exclamation-triangle-fill' : 'bi-check-circle-fill' %> me-2"></i>
+          <%= flash.message %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+      <% } %>

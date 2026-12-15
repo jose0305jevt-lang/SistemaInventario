@@ -1,0 +1,22 @@
+{
+  "name": "sistema-inventario-mvc",
+  "version": "1.0.0",
+  "description": "Sistema web de inventarios simple con arquitectura MVC, Node.js (Express + EJS) y MariaDB",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "verify:models": "node src/scripts/verifyModels.js",
+    "verify:views": "node src/scripts/verifyViews.js"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.11.5"
+  }
+}

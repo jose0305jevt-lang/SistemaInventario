@@ -1,0 +1,162 @@
+<%#
+  @file  src/views/dashboard.ejs
+  @brief Panel principal (/dashboard) con cajas KPI, alertas de stock bajo y movimientos recientes.
+%>
+<%- include('./partials/layout_top') %>
+
+<%# ── Encabezado del Dashboard y valor total del inventario ─────────────── %>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-0">Dashboard de Inventario</h1>
+    <p class="text-muted small mb-0">Resumen general del estado de existencias y movimientos</p>
+  </div>
+  <div class="badge bg-dark fs-6 px-3 py-2">
+    Valor inventario: $<%= Number(stats.valorInventario || 0).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+  </div>
+</div>
+
+<%# ── Cajas KPI (small-box) estilo AdminLTE ─────────────────────────────── %>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="small-box bg-primary">
+      <div class="inner">
+        <h3><%= stats.totalProductos %></h3>
+        <p>Productos</p>
+      </div>
+      <div class="icon"><i class="bi bi-box2"></i></div>
+      <a href="/productos" class="small-box-footer">Ver productos <i class="bi bi-arrow-right-circle"></i></a>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="small-box bg-success">
+      <div class="inner">
+        <h3><%= stats.totalCategorias %></h3>
+        <p>Categorías</p>
+      </div>
+      <div class="icon"><i class="bi bi-tags"></i></div>
+      <a href="/categorias" class="small-box-footer">Ver categorías <i class="bi bi-arrow-right-circle"></i></a>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="small-box bg-info">
+      <div class="inner">
+        <h3><%= stats.totalMovimientos %></h3>
+        <p>Movimientos</p>
+      </div>
+      <div class="icon"><i class="bi bi-arrow-left-right"></i></div>
+      <a href="/movimientos" class="small-box-footer">Ver historial <i class="bi bi-arrow-right-circle"></i></a>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="small-box bg-warning text-dark">
+      <div class="inner">
+        <h3><%= stats.stockBajo %></h3>
+        <p>Alertas stock bajo</p>
+      </div>
+      <div class="icon"><i class="bi bi-exclamation-triangle"></i></div>
+      <a href="/productos" class="small-box-footer text-dark">Revisar stock <i class="bi bi-arrow-right-circle"></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <%# ── Tabla de productos con stock bajo o en mínimo ─────────────────────── %>
+  <div class="col-lg-5">
+    <div class="card shadow-sm border-0 card-outline-warning h-100">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0 fw-semibold"><i class="bi bi-exclamation-circle text-warning me-2"></i>Productos en Stock Bajo</h5>
+        <a href="/movimientos" class="btn btn-sm btn-outline-primary">Registrar entrada</a>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th>SKU</th>
+                <th>Producto</th>
+                <th class="text-center">Actual / Mín.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (alertasStock.length === 0) { %>
+                <tr>
+                  <td colspan="3" class="text-center text-muted py-4">Todos los productos tienen stock saludable.</td>
+                </tr>
+              <% } else { %>
+                <% alertasStock.forEach((p) => { %>
+                  <tr>
+                    <td class="fw-semibold"><%= p.sku %></td>
+                    <td>
+                      <div><%= p.nombre %></div>
+                      <small class="text-muted"><%= p.categoria_nombre %></small>
+                    </td>
+                    <td class="text-center">
+                      <span class="badge bg-danger"><%= p.stock_actual %></span>
+                      <span class="text-muted">/ <%= p.stock_minimo %></span>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%# ── Tabla de últimos movimientos registrados ──────────────────────────── %>
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0 card-outline-primary h-100">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0 fw-semibold"><i class="bi bi-clock-history text-primary me-2"></i>Últimos Movimientos</h5>
+        <a href="/movimientos" class="btn btn-sm btn-outline-secondary">Ver todos</a>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover table-striped align-middle mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th>Tipo</th>
+                <th>Producto</th>
+                <th class="text-center">Cant.</th>
+                <th>Responsable</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (ultimosMovimientos.length === 0) { %>
+                <tr>
+                  <td colspan="5" class="text-center text-muted py-4">Aún no hay movimientos registrados.</td>
+                </tr>
+              <% } else { %>
+                <% ultimosMovimientos.forEach((m) => { %>
+                  <tr>
+                    <td>
+                      <% if (m.tipo === 'entrada') { %>
+                        <span class="badge bg-success"><i class="bi bi-arrow-down-left me-1"></i>Entrada</span>
+                      <% } else { %>
+                        <span class="badge bg-danger"><i class="bi bi-arrow-up-right me-1"></i>Salida</span>
+                      <% } %>
+                    </td>
+                    <td>
+                      <div class="fw-semibold"><%= m.producto_nombre %></div>
+                      <small class="text-muted"><%= m.producto_sku %> · <%= m.motivo %></small>
+                    </td>
+                    <td class="text-center fw-bold"><%= m.cantidad %></td>
+                    <td><%= m.usuario_nombre %></td>
+                    <td class="text-muted"><%= new Date(m.fecha_movimiento).toLocaleString('es-ES') %></td>
+                  </tr>
+                <% }) %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('./partials/layout_bottom') %>

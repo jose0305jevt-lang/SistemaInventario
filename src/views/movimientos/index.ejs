@@ -1,0 +1,130 @@
+<%#
+  @file  src/views/movimientos/index.ejs
+  @brief Vista transaccional de Movimientos de Inventario (/movimientos).
+  @description Muestra el historial de entradas y salidas y permite registrar nuevos
+               movimientos con actualización atómica de stock o revertir un movimiento.
+%>
+<%- include('../partials/layout_top') %>
+
+<%# ── Encabezado del módulo y botón para registrar movimiento ───────────── %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-0">Movimientos de Stock</h1>
+    <p class="text-muted small mb-0">Registro de entradas y salidas con ajuste automático de existencias</p>
+  </div>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalRegistrarMovimiento">
+    <i class="bi bi-plus-lg me-1"></i>Registrar Movimiento
+  </button>
+</div>
+
+<%# ── Tabla responsiva del historial de movimientos ─────────────────────── %>
+<div class="card shadow-sm border-0 card-outline-primary">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover table-striped align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Tipo</th>
+            <th>Producto</th>
+            <th class="text-center">Cantidad</th>
+            <th>Motivo</th>
+            <th>Responsable</th>
+            <th>Fecha</th>
+            <th class="text-end">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% movimientos.forEach((m) => { %>
+            <tr>
+              <td class="text-muted"><%= m.id_movimiento %></td>
+              <td>
+                <% if (m.tipo === 'entrada') { %>
+                  <span class="badge bg-success"><i class="bi bi-arrow-down-left me-1"></i>Entrada</span>
+                <% } else { %>
+                  <span class="badge bg-danger"><i class="bi bi-arrow-up-right me-1"></i>Salida</span>
+                <% } %>
+              </td>
+              <td>
+                <div class="fw-semibold"><%= m.producto_nombre %></div>
+                <small class="text-muted"><%= m.producto_sku %></small>
+              </td>
+              <td class="text-center fw-bold"><%= m.cantidad %></td>
+              <td class="small"><%= m.motivo %></td>
+              <td class="small"><%= m.usuario_nombre %></td>
+              <td class="small text-muted text-nowrap"><%= new Date(m.fecha_movimiento).toLocaleString('es-ES') %></td>
+              <td class="text-end">
+                <form
+                  action="/movimientos/<%= m.id_movimiento %>/eliminar"
+                  method="POST"
+                  class="d-inline form-confirm-delete"
+                  data-confirm="¿Revertir y eliminar el movimiento #<%= m.id_movimiento %>? Esto ajustará el stock del producto."
+                >
+                  <button type="submit" class="btn btn-sm btn-outline-danger" title="Revertir y eliminar">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%# ── Modal Registrar Movimiento (Entrada / Salida) ─────────────────────── %>
+<div class="modal fade" id="modalRegistrarMovimiento" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <form action="/movimientos" method="POST" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Registrar Movimiento de Inventario</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Tipo de movimiento *</label>
+          <select name="tipo" class="form-select" required>
+            <option value="entrada">Entrada (sumar al stock)</option>
+            <option value="salida">Salida (descontar del stock)</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Producto *</label>
+          <select name="id_producto" class="form-select" required>
+            <option value="">Seleccione un producto...</option>
+            <% productos.forEach((p) => { %>
+              <option value="<%= p.id_producto %>">
+                [<%= p.sku %>] <%= p.nombre %> (Disponible: <%= p.stock_actual %>)
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Cantidad *</label>
+          <input type="number" name="cantidad" class="form-control" min="1" value="1" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Motivo *</label>
+          <input
+            type="text"
+            name="motivo"
+            class="form-control"
+            maxlength="255"
+            placeholder="Ej. Compra a proveedor, entrega a departamento..."
+            required
+          >
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Registrar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/layout_bottom') %>

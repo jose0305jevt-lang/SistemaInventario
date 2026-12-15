@@ -1,0 +1,84 @@
+<%#
+  @file  src/views/auth/login.ejs
+  @brief Pantalla de inicio de sesión estilo AdminLTE (/login).
+  @description Tarjeta centrada con borde superior azul, alertas flash, formulario
+               de autenticación y recuadro discreto con credenciales de prueba.
+%>
+<%- include('../partials/head') %>
+<body class="login-page">
+  <div class="login-box">
+    <%# ── Encabezado de marca del login ─────────────────────────────────────── %>
+    <div class="text-center text-white mb-4">
+      <i class="bi bi-box-seam-fill fs-1 text-primary"></i>
+      <h2 class="fw-bold mt-2 mb-0">Inventario MVC</h2>
+      <p class="small text-white-50">Panel de administración de existencias</p>
+    </div>
+
+    <%# ── Tarjeta principal de credenciales ─────────────────────────────────── %>
+    <div class="card shadow-lg border-0 card-outline-primary">
+      <div class="card-body p-4">
+        <p class="text-center text-muted mb-4">Inicia sesión para gestionar el inventario</p>
+
+        <% if (flash && flash.message) { %>
+          <div class="alert alert-<%= flash.type || 'danger' %> alert-dismissible fade show py-2 small" role="alert">
+            <%= flash.message %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+          </div>
+        <% } %>
+
+        <form action="/login" method="POST" autocomplete="on">
+          <div class="mb-3">
+            <label for="email" class="form-label small fw-semibold">Correo electrónico</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="admin@inventario.local"
+                required
+                autofocus
+              >
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label small fw-semibold">Contraseña</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-control"
+                placeholder="Ingresa tu contraseña"
+                required
+              >
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 fw-semibold">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Ingresar
+          </button>
+        </form>
+
+        <%# ── Recuadro discreto con acceso de práctica ──────────────────────── %>
+        <div class="mt-4 p-2 bg-light border rounded small text-muted">
+          <strong>Acceso de prueba:</strong><br>
+          Correo: <code>admin@inventario.local</code><br>
+          Clave: <code>admin</code>
+        </div>
+
+        <div class="text-center mt-3">
+          <a href="/" class="text-decoration-none small">
+            <i class="bi bi-arrow-left me-1"></i>Volver a la portada
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
